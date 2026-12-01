@@ -1,0 +1,416 @@
+# Synthetic postings modelled on real Czech/EU listings (companies are fictional).
+# Frozen so retrieval metrics are reproducible and CI never depends on live job boards.
+- id: brno-py-backend
+  title: Python Backend Developer
+  company: Moravia Data
+  location: Brno, Czechia
+  description: |
+    Hybrid, 2 days a week in our Brno office.
+    ## What you'll do
+    - Build REST APIs in FastAPI and async workers consuming RabbitMQ
+    - Design PostgreSQL schemas and migrations with Alembic
+    ## Requirements
+    - 2+ years of commercial Python experience
+    - SQLAlchemy, Docker, pytest
+- id: brno-data-eng
+  title: Data Engineer
+  company: Spilberk Analytics
+  location: Brno, Czechia
+  description: |
+    Hybrid. We build pipelines that ingest telemetry from machines.
+    ## Requirements
+    - 3+ years in data engineering
+    - Python, SQL, Airflow, dbt
+    - Time-series databases such as TimescaleDB are a plus
+- id: remote-eu-py-platform
+  title: Python Platform Engineer
+  company: Northwind Cloud
+  location: Remote, Europe
+  description: |
+    Fully remote within CET +/- 2 hours.
+    ## Requirements
+    - Production Python, asyncio, distributed processing
+    - Kubernetes, Terraform, CI/CD
+    - 3+ years of backend engineering
+- id: prague-django
+  title: Django Developer
+  company: Vltava Media
+  location: Prague, Czechia
+  description: |
+    Hybrid, 3 days a week in Prague office.
+    ## Requirements
+    - Python, Django, Django REST Framework, Celery
+    - 2+ years of experience
+- id: remote-cz-ai
+  title: AI Developer
+  company: Granite Industrial
+  location: Brno, Czechia
+  description: |
+    The role can be fully remote within the Czech Republic.
+    ## Requirements
+    - Python is essential, SQL
+    - Built at least one production LLM system: RAG, agents, LangGraph
+    - Vector databases and embedding models
+- id: brno-senior-py
+  title: Senior Python Engineer
+  company: Moravia Data
+  location: Brno, Czechia
+  description: |
+    Hybrid. Lead the backend team.
+    ## Requirements
+    - 6+ years of Python
+    - Mentoring and technical leadership
+    - Kafka, PostgreSQL
+- id: brno-go
+  title: Golang Developer
+  company: Svratka Security
+  location: Brno, Czechia
+  description: |
+    On-site in Brno.
+    ## Requirements
+    - Go, gRPC, DNS security
+    - 3+ years of experience
+- id: remote-global-scraping
+  title: Web Scraping Engineer
+  company: Crawlr
+  location: Remote
+  description: |
+    Fully remote, work from anywhere.
+    ## Requirements
+    - Python, Playwright, proxies, parsing HTML at scale
+    - Redis, PostgreSQL
+- id: brno-qa
+  title: QA Automation Engineer
+  company: Ponava Systems
+  location: Brno, Czechia
+  description: |
+    Hybrid.
+    ## Requirements
+    - Python, pytest, Robot Framework, Selenium
+    - 2+ years of test automation
+- id: prague-java
+  title: Java Backend Developer
+  company: Bank Karlin
+  location: Prague, Czechia
+  description: |
+    Hybrid, Prague.
+    ## Requirements
+    - Java 21, Spring Boot, Oracle
+    - 4+ years of experience
+- id: brno-fullstack-ts
+  title: Full-stack Developer (TypeScript)
+  company: Lesna Labs
+  location: Brno, Czechia
+  description: |
+    Hybrid.
+    ## Requirements
+    - TypeScript, React, Node.js, PostgreSQL
+    - 2+ years of experience
+- id: remote-eu-data-platform
+  title: Data Platform Engineer
+  company: Danube Fintech
+  location: Remote, EMEA
+  description: |
+    Fully remote within EMEA.
+    ## Requirements
+    - Python, Databricks, Spark, Delta Lake
+    - Infrastructure as code with Terraform
+    - 4+ years of experience
+- id: brno-embedded
+  title: Embedded Software Developer
+  company: Turany Instruments
+  location: Brno, Czechia
+  description: |
+    On-site in Brno.
+    ## Requirements
+    - C++, Python scripting, embedded Linux
+    - Experience with scientific instruments
+- id: ostrava-py
+  title: Python Developer
+  company: Ostrava Steelworks IT
+  location: Ostrava, Czechia
+  description: |
+    On-site in Ostrava.
+    ## Requirements
+    - Python, Flask, MSSQL
+    - 1+ year of experience
+- id: brno-integration
+  title: Integration Engineer
+  company: Jobs Partner
+  location: Brno, Czechia
+  description: |
+    Mostly remote.
+    ## Requirements
+    - REST, webhooks, OAuth, JSON transformations
+    - Python or another scripting language
+    - 2+ years in integrations
+- id: remote-contract-py
+  title: Python Engineer (B2B contract)
+  company: Atlas Staffing
+  location: Remote, European Union
+  description: |
+    100% remote, 12 months B2B contract.
+    ## Requirements
+    - Python, FastAPI, async programming, RabbitMQ
+    - PostgreSQL, Docker
+    - 3+ years of experience
+# Distractors: share vocabulary with the relevant postings but are about something else.
+- id: brno-pm-data
+  title: Data Product Manager
+  company: Moravia Data
+  location: Brno, Czechia
+  description: |
+    Hybrid. Own the roadmap of our data platform.
+    ## Requirements
+    - Experience managing data products, talking to Python and data engineers
+    - SQL basics, stakeholder management
+- id: prague-sales-ai
+  title: Account Executive, AI Solutions
+  company: Granite Industrial
+  location: Prague, Czechia
+  description: |
+    On-site. Sell our LLM and RAG platform to enterprise customers.
+    ## Requirements
+    - 3+ years of B2B sales
+- id: brno-support-py
+  title: Technical Support Specialist
+  company: Ponava Systems
+  location: Brno, Czechia
+  description: |
+    Hybrid. Help customers with our Python SDK and REST API, write runbooks.
+    ## Requirements
+    - Customer support experience, basic scripting
+- id: remote-recruiter
+  title: Technical Recruiter (Engineering)
+  company: Northwind Cloud
+  location: Remote, Europe
+  description: |
+    Fully remote. Hire backend, Kubernetes and Python engineers across Europe.
+    ## Requirements
+    - 2+ years of technical recruiting
+# Occupations outside software: healthcare, cleaning, gastro, driving, warehouse, trades,
+# finance, education, retail and social care, in Czech and English.
+- id: brno-nurse
+  title: Všeobecná sestra – interní oddělení
+  company: Nemocnice Pod Špilberkem
+  location: Brno, Czechia
+  description: |
+    Nepřetržitý provoz, dvanáctihodinové směny na interním oddělení.
+    ## Náplň práce
+    - Ošetřovatelská péče o pacienty, podávání léků dle ordinace lékaře
+    - Vedení zdravotnické dokumentace
+    ## Požadujeme
+    - Osvědčení k výkonu zdravotnického povolání bez odborného dohledu
+    - Praxe alespoň 1 rok
+    ## Nabízíme
+    - Náborový příspěvek, 5 týdnů dovolené
+- id: prague-doctor
+  title: Lékař/lékařka – interna
+  company: Nemocnice Vinohrady Sever
+  location: Praha, Czechia
+  description: |
+    Přijmeme lékaře s atestací i lékaře v přípravě.
+    ## Požadujeme
+    - VŠ vzdělání v oboru všeobecné lékařství
+    - Atestace z vnitřního lékařství výhodou
+    ## Nabízíme
+    - HPP, plný úvazek, služby dle dohody
+    - Podpora dalšího vzdělávání
+- id: brno-cleaner
+  title: Uklízeč/uklízečka – kancelářské prostory
+  company: Čistý Dům
+  location: Brno, Czechia
+  description: |
+    Ranní směna 6:00–10:00, zkrácený úvazek, HPP i DPP.
+    ## Náplň práce
+    - Úklid kanceláří a sociálních zařízení
+    - Obsluha podlahového mycího stroje
+    ## Požadujeme
+    - Spolehlivost a pečlivost
+    - Trestní bezúhonnost
+    - Praxe není nutná, vše vás naučíme
+- id: ostrava-warehouse
+  title: Skladník s VZV
+  company: Logistické centrum Hrabová
+  location: Ostrava, Czechia
+  description: |
+    Třísměnný provoz ve skladu spotřební elektroniky.
+    ## Požadujeme
+    - Platný průkaz na VZV
+    - Zkušenost s ručním skenerem a WMS výhodou
+    - Praxe ve skladu min. 1 rok
+    ## Nabízíme
+    - HPP, 13. plat, stravenky
+- id: plzen-truck-driver
+  title: Řidič MKD – mezinárodní kamionová doprava
+  company: Západ Trans
+  location: Plzeň, Czechia
+  description: |
+    Turnusy 3/1 týdny, tahač s návěsem, trasy Německo a Benelux.
+    ## Požadujeme
+    - Řidičský průkaz sk. C+E
+    - Profesní průkaz (kód 95) a karta řidiče
+    - ADR výhodou
+    - Praxe 2 roky
+    ## Nabízíme
+    - HPP, diety, nový vozový park
+- id: prague-delivery-driver
+  title: Delivery Driver (Category B)
+  company: Swift Parcel
+  location: Prague, Czechia
+  description: |
+    Full-time employment, early shifts from our depot in Prague-Zličín.
+    ## Requirements
+    - Driving licence category B, at least 2 years of driving
+    - Basic Czech or English
+    ## Nice to have
+    - Experience with a handheld scanner app
+- id: brno-cook
+  title: Kuchař/kuchařka
+  company: Bistro Zelný trh
+  location: Brno, Czechia
+  description: |
+    Polední menu a večerní à la carte, dvousměnný provoz.
+    ## Požadujeme
+    - Vyučení v oboru kuchař
+    - Zdravotní průkaz
+    - Znalost HACCP
+    - Praxe v kuchyni alespoň 2 roky
+    ## Nabízíme
+    - HPP, strava zdarma
+- id: prague-sous-chef
+  title: Sous Chef
+  company: Old Town Kitchen
+  location: Prague, Czechia
+  description: |
+    Full-time, on-site in our restaurant in the Old Town.
+    ## Requirements
+    - 3+ years in a professional kitchen, including leading a station
+    - HACCP
+    - Menu costing
+    ## Nice to have
+    - Pastry experience
+- id: brno-electrician
+  title: Elektrikář – údržba
+  company: Strojírny Líšeň
+  location: Brno, Czechia
+  description: |
+    Jednosměnný provoz, údržba výrobních linek v areálu závodu.
+    ## Požadujeme
+    - Vyučení v oboru elektro
+    - Osvědčení dle vyhlášky 50/1978 Sb., min. § 6
+    - Čtení elektrotechnických výkresů
+    - Praxe 3 roky
+    ## Výhodou
+    - Řidičský průkaz sk. B
+- id: olomouc-accountant
+  title: Účetní – samostatná
+  company: Hanácká účetní kancelář
+  location: Olomouc, Czechia
+  description: |
+    Hybridní režim, 2 dny z domova.
+    ## Požadujeme
+    - SŠ/VŠ ekonomického směru
+    - Praxe v podvojném účetnictví min. 3 roky
+    - Zpracování DPH a mezd
+    - Pokročilá znalost Excelu
+    ## Výhodou
+    - Znalost programu Money S5
+- id: brno-accounts-payable
+  title: Accounts Payable Specialist with German
+  company: Danube Shared Services
+  location: Brno, Czechia
+  description: |
+    Hybrid, 3 days a week in the Brno office.
+    ## Requirements
+    - 2+ years in accounts payable
+    - SAP FI or a similar ERP
+    - Advanced Excel (VLOOKUP, pivot tables)
+    - Fluent German and English
+- id: brno-teacher
+  title: Učitel/ka angličtiny pro 2. stupeň ZŠ
+  company: Základní škola Lužánky
+  location: Brno, Czechia
+  description: |
+    Nástup od září, plný úvazek.
+    ## Požadujeme
+    - Odborná kvalifikace učitele dle zákona o pedagogických pracovnících
+    - Angličtina na úrovni C1
+    ## Nabízíme
+    - 8 týdnů dovolené, příspěvek na další vzdělávání
+- id: remote-english-tutor
+  title: Online English Tutor
+  company: LinguaLeap
+  location: Remote
+  description: |
+    Fully remote, teach from anywhere, freelance contract with flexible hours.
+    ## Requirements
+    - TEFL certificate
+    - 1+ year of teaching adults
+    - Native or C2 English
+- id: liberec-cashier
+  title: Prodavač/ka – pokladní
+  company: Supermarket Na Rohu
+  location: Liberec, Czechia
+  description: |
+    Práce na směny, i o víkendech.
+    ## Náplň práce
+    - Obsluha pokladny, doplňování zboží, péče o zákazníky
+    ## Požadujeme
+    - Komunikativnost a zákaznický přístup
+    - Praxe v prodeji výhodou, není podmínkou
+    ## Nabízíme
+    - HPP nebo DPP, slevy na nákup
+- id: brno-warehouse-picker
+  title: Warehouse Picker (Night Shift)
+  company: EuroFulfil
+  location: Brno, Czechia
+  description: |
+    Night shifts, on-site in our fulfilment centre near the airport.
+    ## Requirements
+    - Physical fitness, able to lift 15 kg
+    - No experience needed, we train you on the RF scanner
+    ## Nice to have
+    - Forklift licence
+- id: zlin-social-care
+  title: Pracovník v sociálních službách – domov pro seniory
+  company: Domov Slunečnice
+  location: Zlín, Czechia
+  description: |
+    Nepřetržitý provoz, dvanáctihodinové směny.
+    ## Náplň práce
+    - Přímá péče o klienty, pomoc s hygienou a stravováním
+    ## Požadujeme
+    - Kvalifikační kurz pracovníka v sociálních službách (lze doplnit po nástupu)
+    - Empatie a trpělivost
+    ## Nabízíme
+    - HPP, příplatky za směny
+# Distractors: they name nurses, drivers or doctors but are a different job.
+- id: brno-hospital-it
+  title: IT Support Specialist (Hospital)
+  company: Nemocnice Pod Špilberkem
+  location: Brno, Czechia
+  description: |
+    Hybrid. Support the hospital information system used by doctors and nurses.
+    ## Requirements
+    - Windows administration, Active Directory
+    - 2+ years in IT support
+- id: plzen-driver-recruiter
+  title: Náborář/ka řidičů a skladníků
+  company: Západ Trans
+  location: Plzeň, Czechia
+  description: |
+    Hybridní práce, 2 dny z domova.
+    ## Náplň práce
+    - Nábor řidičů s ŘP sk. C a skladníků s průkazem na VZV
+    ## Požadujeme
+    - 1 rok praxe v náboru
+- id: brno-medical-sales
+  title: Sales Representative – Medical Devices
+  company: MedTech Moravia
+  location: Brno, Czechia
+  description: |
+    Hybrid. Sell surgical instruments to hospitals; you will visit doctors and nurses.
+    ## Requirements
+    - 2+ years in B2B sales
+    - Driving licence B

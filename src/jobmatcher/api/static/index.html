@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Matcher</title>
+<meta name="turnstile-site-key" content="">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+        integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"
+        integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx"
+        crossorigin="anonymous"></script>
+<style>
+  :root { --bg: #f7f7f5; --fg: #1d1d1b; --muted: #6b6b66; --card: #fff; --line: #e3e2dd;
+          --accent: #2f6f4f; --tool: #eef3f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --fg: #ecebe6; --muted: #9b9a94; --card: #1f1f1d; --line: #33332f;
+            --accent: #6fbf94; --tool: #1f2a24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  details, .msg { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  details { padding: 12px 14px; margin-bottom: 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  textarea { width: 100%; font: inherit; color: inherit; background: transparent;
+             border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+           background: var(--accent); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .profile { color: var(--muted); font-size: 13px; }
+  #log { display: flex; flex-direction: column; gap: 12px; }
+  .msg { padding: 12px 14px; overflow-x: auto; }
+  .msg.user { align-self: flex-end; max-width: 80%; background: var(--tool); }
+  .tool { font-size: 13px; color: var(--muted); padding-left: 4px; }
+  .error { color: #c0392b; }
+  .msg table { border-collapse: collapse; font-size: 14px; }
+  .msg th, .msg td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
+  form#ask { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg);
+             border-top: 1px solid var(--line); padding: 12px 16px; }
+  form#ask > div { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; }
+  form#ask textarea { min-height: 44px; height: 44px; resize: vertical; }
+  input { font: inherit; color: inherit; background: transparent; flex: 1;
+          border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Job Matcher</h1>
+  <p class="sub">Najde nabídky, které sedí na tvoje CV, a řekne, co ti chybí.</p>
+
+  <details id="authbox" hidden open>
+    <summary>Přihlášení</summary>
+    <p class="profile">Server vyžaduje přístupový token (OIDC). Vlož ho sem; zůstane jen v této
+      záložce prohlížeče.</p>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" aria-label="Přístupový token">
+      <button id="tokensave" type="button">Použít</button>
+    </div>
+  </details>
+
+  <details id="cvbox">
+    <summary>CV <span id="cvstate" class="profile"></span></summary>
+    <p class="profile">Vlož text životopisu (stačí zkopírovat z PDF). Uložený text slouží jen
+      k porovnání s nabídkami, po 30 dnech se sám smaže a smazat ho můžeš kdykoli.</p>
+    <textarea id="cvtext" rows="8"></textarea>
+    <div id="captcha" class="row" hidden></div>
+    <div class="row">
+      <button id="cvsave" type="button">Uložit CV</button>
+      <button id="cvdelete" type="button">Smazat CV</button>
+      <span id="profile" class="profile"></span>
+    </div>
+  </details>
+
+  <div id="log"></div>
+</main>
+
+<form id="ask">
+  <div>
+    <textarea id="q" placeholder="Např.: Najdi práci zdravotní sestry v Brně, řidiče s ŘP sk. C nebo Python vývojáře na dálku a napiš, co mi chybí."></textarea>
+    <button id="send">Poslat</button>
+  </div>
+</form>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let cvId = store.get("cv_id");
+const tokenStore = {
+  get() { try { return sessionStorage.getItem("token") || ""; } catch { return ""; } },
+  set(v) { try { sessionStorage.setItem("token", v); } catch {} },
+};
+
+// Session mode needs nothing: the server sets an HttpOnly cookie. OIDC mode needs a bearer token.
+async function api(path, init = {}) {
+  const headers = { ...(init.headers ?? {}) };
+  const token = tokenStore.get();
+  if (token) headers.authorization = `Bearer ${token}`;
+  const r = await fetch(path, { ...init, headers, credentials: "same-origin" });
+  if (r.status === 401) {
+    $("authbox").hidden = false;
+    throw new Error(token ? "token byl odmítnut, vlož platný" : "nejdřív vlož přístupový token");
+  }
+  return r;
+}
+
+$("tokensave").onclick = () => {
+  tokenStore.set($("token").value.trim());
+  $("token").value = "";
+  $("authbox").hidden = true;
+};
+const history = [];
+// Server caps the history at 24,000 chars in total; 10 turns of 2,000 stay under it.
+const HISTORY_TURNS = 10;
+const TURN_CHARS = 2000;
+
+function remember(role, content) {
+  history.push({ role, content: content.slice(0, TURN_CHARS) });
+  history.splice(0, Math.max(0, history.length - HISTORY_TURNS));
+}
+
+function showProfile(p) {
+  $("profile").textContent = p
+    ? `${p.skills.join(", ")} · ${p.years_experience} let praxe · ${p.city ?? "město neznámé"}`
+    : "";
+}
+$("cvstate").textContent = cvId ? "· uloženo" : "· zatím chybí";
+if (!cvId) $("cvbox").open = true;
+showProfile(JSON.parse(store.get("cv_profile") || "null"));
+
+// Optional Cloudflare Turnstile: the server fills in the site key when it verifies tokens.
+const siteKey = document.querySelector('meta[name="turnstile-site-key"]').content;
+let captchaWidget = null;
+if (siteKey) {
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.onload = () => {
+    $("captcha").hidden = false;
+    captchaWidget = turnstile.render("#captcha", { sitekey: siteKey });
+  };
+  document.head.appendChild(script);
+}
+
+function captchaHeaders() {
+  if (!siteKey) return {};
+  const token = captchaWidget === null ? "" : turnstile.getResponse(captchaWidget) ?? "";
+  return { "x-turnstile-token": token };
+}
+
+$("cvsave").onclick = async () => {
+  $("cvsave").disabled = true;
+  try {
+    const r = await api("/cv", {
+      method: "POST", headers: { "content-type": "application/json", ...captchaHeaders() },
+      body: JSON.stringify({ text: $("cvtext").value }),
+    });
+    if (captchaWidget !== null) turnstile.reset(captchaWidget);
+    if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+    const data = await r.json();
+    cvId = data.cv_id;
+    store.set("cv_id", cvId);
+    store.set("cv_profile", JSON.stringify(data.profile));
+    showProfile(data.profile);
+    $("cvstate").textContent = "· uloženo";
+    $("cvdelete").disabled = false;
+  } catch (e) {
+    $("profile").textContent = "Chyba: " + e.message;
+  } finally {
+    $("cvsave").disabled = false;
+  }
+};
+
+function forgetCv(state) {
+  cvId = null;
+  store.set("cv_id", "");
+  store.set("cv_profile", "null");
+  showProfile(null);
+  $("cvstate").textContent = state;
+  $("cvdelete").disabled = true;
+}
+
+$("cvdelete").disabled = !cvId;
+$("cvdelete").onclick = async () => {
+  if (!cvId) return;
+  $("cvdelete").disabled = true;
+  try {
+    const r = await api(`/cv/${encodeURIComponent(cvId)}`, { method: "DELETE" });
+    if (!r.ok && r.status !== 404) throw new Error((await r.json()).detail ?? r.statusText);
+    forgetCv("· smazáno");
+  } catch (e) {
+    $("profile").textContent = "Chyba: " + e.message;
+    $("cvdelete").disabled = false;
+  }
+};
+
+function add(cls, html) {
+  const el = document.createElement("div");
+  el.className = cls;
+  el.innerHTML = html;
+  $("log").appendChild(el);
+  el.scrollIntoView({ block: "end", behavior: "smooth" });
+  return el;
+}
+
+const TOOL_LABELS = {
+  search_jobs: (i) => `🔎 hledám: „${i.query}“${i.city ? " · " + i.city : ""}`,
+  get_job: (i) => `📄 čtu detail nabídky ${i.job_id}`,
+  compare_with_cv: (i) => `⚖️ porovnávám nabídku ${i.job_id} s CV`,
+};
+
+DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+  if (node.tagName === "A" && node.hasAttribute("href")) {
+    node.setAttribute("target", "_blank");
+    node.setAttribute("rel", "noopener noreferrer");
+  }
+});
+
+function renderMarkdown(text) {
+  return DOMPurify.sanitize(marked.parse(text));
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+$("ask").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const message = $("q").value.trim();
+  if (!message) return;
+  $("q").value = "";
+  $("send").disabled = true;
+  add("msg user", escapeHtml(message));
+
+  try {
+    const r = await api("/chat", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ message, cv_id: cvId, history }),
+    });
+    if (r.status === 404 && cvId) {
+      forgetCv("· vypršelo, nahraj ho znovu");
+      $("cvbox").open = true;
+    }
+    if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+
+    const reader = r.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let cut;
+      while ((cut = buffer.indexOf("\n\n")) >= 0) {
+        const raw = buffer.slice(0, cut);
+        buffer = buffer.slice(cut + 2);
+        const event = raw.match(/^event: (.*)$/m)?.[1];
+        const data = JSON.parse(raw.match(/^data: (.*)$/m)?.[1] ?? "{}");
+        if (event === "tool_call") {
+          const name = String(data.name ?? "");
+          const label = Object.hasOwn(TOOL_LABELS, name) ? TOOL_LABELS[name](data.input ?? {}) : name;
+          add("tool", escapeHtml(String(label ?? "")));
+        } else if (event === "answer") {
+          add("msg", renderMarkdown(data.text));
+          if (data.cached) add("tool", "↺ stejná otázka padla nedávno, odpověď je z mezipaměti");
+          if (data.unverified_urls?.length) {
+            add("tool error", "⚠️ Odkazy, které nepřišly z vyhledávání: " +
+                escapeHtml(data.unverified_urls.join(", ")));
+          }
+          remember("user", message);
+          remember("assistant", data.text);
+        } else if (event === "error") {
+          add("tool error", "⚠️ " + escapeHtml(data.message));
+        }
+      }
+    }
+  } catch (e) {
+    add("tool error", "⚠️ " + escapeHtml(e.message));
+  } finally {
+    $("send").disabled = false;
+    $("q").focus();
+  }
+};
+
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask").requestSubmit(); }
+});
+</script>
+</body>
+</html>

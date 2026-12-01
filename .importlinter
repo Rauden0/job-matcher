@@ -1,0 +1,86 @@
+[importlinter]
+root_package = jobmatcher
+include_external_packages = True
+
+[importlinter:contract:leaves]
+name = domain and the stdlib-only modules import nothing else of jobmatcher
+type = forbidden
+source_modules =
+    jobmatcher.domain
+    jobmatcher.errors
+    jobmatcher.observability
+    jobmatcher.caching
+    jobmatcher.untrusted
+    jobmatcher.api.methods
+forbidden_modules =
+    jobmatcher.agent
+    jobmatcher.api
+    jobmatcher.budget
+    jobmatcher.config
+    jobmatcher.cv
+    jobmatcher.db
+    jobmatcher.heuristics
+    jobmatcher.ingest
+    jobmatcher.llm
+    jobmatcher.mcp_server
+    jobmatcher.metrics
+    jobmatcher.retention
+    jobmatcher.search
+    jobmatcher.skills
+    jobmatcher.telemetry
+
+[importlinter:contract:keywords]
+name = keyword extraction imports only domain and skills
+type = forbidden
+source_modules =
+    jobmatcher.skills
+    jobmatcher.heuristics
+forbidden_modules =
+    jobmatcher.agent
+    jobmatcher.api
+    jobmatcher.budget
+    jobmatcher.config
+    jobmatcher.cv
+    jobmatcher.db
+    jobmatcher.errors
+    jobmatcher.ingest
+    jobmatcher.llm
+    jobmatcher.search
+
+[importlinter:contract:below-ingest]
+name = db, search, cv, agent, llm, budget and keyword extraction never import ingest or api
+type = forbidden
+source_modules =
+    jobmatcher.db
+    jobmatcher.search
+    jobmatcher.cv
+    jobmatcher.agent
+    jobmatcher.llm
+    jobmatcher.budget
+    jobmatcher.skills
+    jobmatcher.heuristics
+forbidden_modules =
+    jobmatcher.ingest
+    jobmatcher.api
+
+[importlinter:contract:ingest-below-api]
+name = ingest never imports api
+type = forbidden
+source_modules =
+    jobmatcher.ingest
+forbidden_modules =
+    jobmatcher.api
+
+[importlinter:contract:langgraph]
+name = langgraph is imported only by agent
+type = forbidden
+source_modules =
+    jobmatcher.db
+    jobmatcher.search
+    jobmatcher.cv
+    jobmatcher.ingest
+    jobmatcher.llm
+    jobmatcher.api
+forbidden_modules =
+    langgraph
+allow_indirect_imports = True

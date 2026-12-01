@@ -1,0 +1,39 @@
+cache_read_factor = 0.1
+cache_write_factor = 1.25
+batch_factor = 0.5
+
+[models."claude-haiku-5-5"]
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.50
+
+[models."claude-sonnet-5-5"]
+input_usd_per_mtok = 2.00
+output_usd_per_mtok = 10.00
+
+[models."claude-opus-5-5"]
+input_usd_per_mtok = 4.00
+output_usd_per_mtok = 20.00
+
+[models."openai/gpt-oss-120b"]
+input_usd_per_mtok = 0.15
+output_usd_per_mtok = 0.60
+
+[models."openai/gpt-oss-20b"]
+input_usd_per_mtok = 0.075
+output_usd_per_mtok = 0.30
+
+[models."gpt-oss-120b"]
+input_usd_per_mtok = 0.35
+output_usd_per_mtok = 0.75
+
+[models."gemini-2.5-flash-lite"]
+input_usd_per_mtok = 0.10
+output_usd_per_mtok = 0.40
+
+[models."gemini-3.5-flash-lite"]
+input_usd_per_mtok = 0.30
+output_usd_per_mtok = 2.50
+
+[models."deepseek-flash"]
+input_usd_per_mtok = 0.30
+output_usd_per_mtok = 1.20

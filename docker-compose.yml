@@ -1,0 +1,247 @@
+# Every container: no privilege gain through setuid binaries and no Linux capabilities,
+# except the few the postgres and rabbitmq entrypoints need to chown their data and drop to
+# their own user. The app containers also get a read-only root filesystem.
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:${NO_NEW_PRIVILEGES:-true}"]
+  cap_drop: [ALL]
+  pids_limit: 256
+
+x-app-hardened: &app-hardened
+  <<: *hardened
+  read_only: true
+  tmpfs: [/tmp]
+
+x-data-store-caps: &data-store-caps
+  <<: *hardened
+  cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+  pids_limit: 512
+
+# Secrets a service does not need are blanked over env_file, so a compromised relay or
+# retention job holds neither the LLM keys nor the cookie-signing key. A secret with a pair
+# (client id, site key) is blanked with it: Settings refuses half a pair. Only the relay keeps
+# the broker's AMQP_URL; the others get one without credentials, since Settings needs a URL.
+x-no-secrets: &no-secrets
+  AMQP_URL: &no-broker amqp://unused@localhost/
+  METRICS_TOKEN: ""
+  SESSION_SECRET: ""
+  INGEST_TOKEN: ""
+  TURNSTILE_SECRET: ""
+  TURNSTILE_SITE_KEY: ""
+  MCP_HTTP_TOKEN: ""
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  GITHUB_CLIENT_ID: ""
+  GITHUB_CLIENT_SECRET: ""
+  LLM_API_KEY: ""
+  CHAT_LLM_API_KEY: ""
+  POSTGRES_PASSWORD: ""
+  RABBITMQ_DEFAULT_PASS: ""
+
+x-llm-only: &llm-only
+  AMQP_URL: *no-broker
+  METRICS_TOKEN: ""
+  SESSION_SECRET: ""
+  INGEST_TOKEN: ""
+  TURNSTILE_SECRET: ""
+  TURNSTILE_SITE_KEY: ""
+  MCP_HTTP_TOKEN: ""
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  GITHUB_CLIENT_ID: ""
+  GITHUB_CLIENT_SECRET: ""
+  CHAT_LLM_API_KEY: ""
+  POSTGRES_PASSWORD: ""
+  RABBITMQ_DEFAULT_PASS: ""
+
+services:
+  postgres:
+    <<: *data-store-caps
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_USER: jobmatcher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobmatcher}
+      POSTGRES_DB: jobmatcher
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobmatcher"]
+      interval: 5s
+      retries: 10
+
+  # Data lives under the node name, rabbit@<hostname>; a fixed hostname and a volume keep the
+  # queues, retries and DLQs when the container is recreated.
+  rabbitmq:
+    <<: *data-store-caps
+    image: rabbitmq:3.13-management@sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69
+    hostname: rabbitmq
+    volumes: [rabbitmq:/var/lib/rabbitmq]
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+    # guest/guest by default, so nothing is published beyond localhost. Set AMQP_BIND=0.0.0.0
+    # only with real credentials and only if a publisher outside this compose network
+    # (JobIngestor) must reach it over the host.
+    ports: ["${AMQP_BIND:-127.0.0.1}:5672:5672", "127.0.0.1:15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      retries: 10
+
+  # Local LLM. First run: docker compose exec ollama ollama pull qwen2.5:7b
+  # CPU only here; with an NVIDIA GPU add -f docker-compose.gpu.yml.
+  ollama:
+    image: ollama/ollama:0.40.18@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec
+    ports: ["127.0.0.1:11434:11434"]
+    environment:
+      # The default 4096-token window is silently truncated from the start (the system prompt)
+      # once a chat has a few turns: one agent question alone reaches ~3.3k tokens.
+      OLLAMA_CONTEXT_LENGTH: "8192"
+    volumes: [ollama:/root/.ollama]
+
+  migrate:
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    env_file: .env
+    environment: *no-secrets
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      AMQP_URL: *no-broker
+      MCP_HTTP_TOKEN: ""
+      POSTGRES_PASSWORD: ""
+      RABBITMQ_DEFAULT_PASS: ""
+    volumes: [models:/models]
+    # Localhost only; a public deployment puts a TLS proxy in front.
+    ports: ["127.0.0.1:8000:8000"]
+    # Open chat streams get uvicorn's --timeout-graceful-shutdown (Dockerfile) to finish
+    # before Docker kills the container.
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      rabbitmq: { condition: service_healthy }
+
+  worker:
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    volumes: [models:/models]
+    command: ["python", "-m", "jobmatcher.ingest.worker"]
+    environment:
+      <<: *llm-only
+      OTEL_SERVICE_NAME: jobmatcher-worker
+      METRICS_PORT: "9100"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      rabbitmq: { condition: service_healthy }
+
+  # With EXTRACTION_MODE=batch the worker stores heuristic facts and this service extracts
+  # the pending jobs once an hour through the Message Batches API (half the token price).
+  batch-extract:
+    profiles: ["batch"]
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      <<: *llm-only
+      METRICS_PORT: "9100"
+    command: ["python", "-m", "jobmatcher.ingest.batch_extract", "--every", "3600"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  outbox-relay:
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    command: ["python", "-m", "jobmatcher.outbox.relay"]
+    environment:
+      <<: *no-secrets
+      AMQP_URL: ${AMQP_URL:-amqp://guest:guest@rabbitmq:5672/}
+      METRICS_PORT: "9100"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      rabbitmq: { condition: service_healthy }
+
+  # Deletes CVs after CV_RETENTION_DAYS, client addresses on usage rows after two days and
+  # published outbox rows after OUTBOX_RETENTION_DAYS.
+  retention:
+    <<: *app-hardened
+    build: .
+    image: jobmatcher:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      <<: *no-secrets
+      METRICS_PORT: "9100"
+    command: ["python", "-m", "jobmatcher.retention", "--every", "3600"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # Trace viewer: `docker compose --profile phoenix up -d`, then set
+  # OTEL_EXPORTER_OTLP_ENDPOINT=http://phoenix:6006 in .env and recreate api and worker.
+  # UI and OTLP/HTTP on http://localhost:6006; traces are kept in the phoenix volume (SQLite).
+  phoenix:
+    profiles: ["phoenix"]
+    image: arizephoenix/phoenix:version-22@sha256:431274c2e151c0341a3bb44e2c7381a9c2115f744bd57fd9b2ecee0c58299eab
+    restart: unless-stopped
+    # Phoenix 22 turns auth on by default, which rejects OTLP without an API key. Without it
+    # the UI must stay on localhost; the api and worker reach it over the compose network.
+    ports: ["127.0.0.1:6006:6006"]
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      PHOENIX_ENABLE_AUTH: "false"
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_AGENT_ASSISTANT: "true"
+    volumes: [phoenix:/mnt/data]
+
+  # Metrics: `docker compose --profile metrics up -d`, UI on http://localhost:9090. Scrapes
+  # api:8000/metrics and the worker, relay and batch-extract on METRICS_PORT over the compose
+  # network (prometheus.yml) and evaluates deploy/alerts.yml.
+  prometheus:
+    profiles: ["metrics"]
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    <<: *hardened
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    secrets: [metrics_token]
+
+secrets:
+  metrics_token:
+    environment: METRICS_TOKEN
+
+volumes:
+  pgdata:
+  rabbitmq:
+  ollama:
+  models:
+  phoenix:
+  prometheus:

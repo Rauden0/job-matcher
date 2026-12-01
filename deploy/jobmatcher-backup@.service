@@ -1,0 +1,23 @@
+[Unit]
+Description=pg_dump of the JobMatcher %i database (and job-ingestor's)
+Requires=docker.service
+After=docker.service
+OnFailure=jobmatcher-backup-failed@%i.service
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/job-matcher/%i
+Environment=BACKUP_DIR=/var/backups/jobmatcher/%i
+# Required: the public half of an age key kept off this host.
+Environment=BACKUP_AGE_RECIPIENT=age1replace-with-your-public-key
+# job-ingestor's stack on this host, dumped in the same run; remove if it runs elsewhere.
+Environment=BACKUP_INGESTOR_DIR=/opt/job-ingestor/%i
+# Environment=BACKUP_RSYNC_TARGET=u123456@u123456.your-storagebox.de:jobmatcher-%i
+# Dumps are kept BACKUP_KEEP_DAYS here and BACKUP_OFFHOST_KEEP_DAYS on the target (README,
+# personal data); change both there too.
+# Environment=BACKUP_KEEP_DAYS=7
+# Environment=BACKUP_OFFHOST_KEEP_DAYS=30
+# Environment=BACKUP_PING_URL=https://hc-ping.com/<uuid>
+ExecStart=/usr/local/bin/jobmatcher-backup

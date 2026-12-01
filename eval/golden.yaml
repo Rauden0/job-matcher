@@ -1,0 +1,138 @@
+# Questions with the postings a human judged relevant (ids from fixtures/postings.yaml).
+# Filters mirror what the agent would pass to search_jobs.
+- query: python backend fastapi postgresql
+  relevant: [brno-py-backend, remote-contract-py]
+- query: remote python job, no office
+  filters: { remote_policy: [remote_region, remote_global, remote_country] }
+  relevant: [remote-eu-py-platform, remote-global-scraping, remote-contract-py, remote-cz-ai]
+- query: data pipelines airflow dbt
+  relevant: [brno-data-eng]
+- query: time series telemetry ingestion
+  relevant: [brno-data-eng]
+- query: LLM RAG agents
+  relevant: [remote-cz-ai]
+- query: django celery
+  relevant: [prague-django]
+- query: python developer at most 3 years experience in Brno
+  filters: { city: Brno, max_years_required: 3 }
+  relevant: [brno-py-backend, brno-data-eng, remote-cz-ai, brno-integration, remote-contract-py]
+- query: rabbitmq async workers
+  relevant: [brno-py-backend, remote-contract-py]
+- query: databricks spark terraform
+  relevant: [remote-eu-data-platform]
+- query: test automation pytest selenium
+  relevant: [brno-qa]
+- query: B2B contract python
+  relevant: [remote-contract-py]
+- query: kubernetes terraform python platform
+  relevant: [remote-eu-py-platform]
+- query: web scraping
+  relevant: [remote-global-scraping]
+- query: integrations webhooks oauth
+  relevant: [brno-integration]
+- query: senior python team lead mentoring
+  relevant: [brno-senior-py]
+# Paraphrased and Czech questions with little keyword overlap with the postings: these are
+# where semantic (vector) retrieval has to carry the result.
+- query: vývoj serverové části aplikací v Pythonu s frontami zpráv
+  tag: paraphrased
+  relevant: [brno-py-backend, remote-contract-py]
+- query: chci psát crawlery a stahovat data z webu
+  tag: paraphrased
+  relevant: [remote-global-scraping]
+- query: stavba datových pipeline a transformací v datovém skladu
+  tag: paraphrased
+  relevant: [brno-data-eng, remote-eu-data-platform]
+- query: building apps on top of large language models with retrieval
+  tag: paraphrased
+  relevant: [remote-cz-ai]
+- query: infrastruktura jako kód a kontejnerová orchestrace
+  tag: paraphrased
+  relevant: [remote-eu-py-platform, remote-eu-data-platform]
+- query: automatizované testování webových aplikací
+  tag: paraphrased
+  relevant: [brno-qa]
+- query: propojování systémů přes API a webhooky
+  tag: paraphrased
+  relevant: [brno-integration]
+- query: serverový vývoj v jazyce od Googlu
+  tag: paraphrased
+  relevant: [brno-go]
+- query: freelance kontrakt na rok, plně na dálku, Python
+  tag: paraphrased
+  relevant: [remote-contract-py]
+- query: vývoj firmware a softwaru pro vědecké přístroje
+  tag: paraphrased
+  relevant: [brno-embedded]
+# Occupations outside software, Czech and English; several are paraphrased or ask in the
+# other language than the posting is written in.
+- query: všeobecná sestra nemocnice
+  tag: non-it
+  relevant: [brno-nurse]
+- query: nurse job in a hospital, shift work
+  tag: non-it
+  relevant: [brno-nurse]
+- query: lékař interna
+  tag: non-it
+  filters: { city: Praha }
+  relevant: [prague-doctor]
+- query: práce ve zdravotnictví u pacientů
+  tag: non-it
+  relevant: [brno-nurse, prague-doctor]
+- query: uklízečka ranní směna kanceláře
+  tag: non-it
+  relevant: [brno-cleaner]
+- query: part-time office cleaning job
+  tag: non-it
+  relevant: [brno-cleaner]
+- query: skladník s průkazem na vysokozdvižný vozík
+  tag: non-it
+  relevant: [ostrava-warehouse, brno-warehouse-picker]
+- query: warehouse job, no experience needed
+  tag: non-it
+  filters: { max_years_required: 0 }
+  relevant: [brno-warehouse-picker]
+- query: řidič kamionu mezinárodní doprava C+E
+  tag: non-it
+  relevant: [plzen-truck-driver]
+- query: delivery driver with a car licence
+  tag: non-it
+  relevant: [prague-delivery-driver]
+- query: hledám práci jako řidič
+  tag: non-it
+  relevant: [plzen-truck-driver, prague-delivery-driver]
+- query: kuchař HACCP zdravotní průkaz
+  tag: non-it
+  relevant: [brno-cook, prague-sous-chef]
+- query: chef job in a restaurant kitchen
+  tag: non-it
+  filters: { city: Prague }
+  relevant: [prague-sous-chef]
+- query: elektrikář s vyhláškou 50
+  tag: non-it
+  relevant: [brno-electrician]
+- query: maintenance electrician reading wiring diagrams
+  tag: non-it
+  relevant: [brno-electrician]
+- query: účetní podvojné účetnictví DPH mzdy
+  tag: non-it
+  relevant: [olomouc-accountant, brno-accounts-payable]
+- query: accounting job with SAP and Excel
+  tag: non-it
+  relevant: [brno-accounts-payable]
+- query: učitel angličtiny na základní škole
+  tag: non-it
+  relevant: [brno-teacher]
+- query: teach English online from home
+  tag: non-it
+  filters: { remote_policy: [remote_region, remote_global, remote_country] }
+  relevant: [remote-english-tutor]
+- query: prodavačka pokladní v supermarketu
+  tag: non-it
+  relevant: [liberec-cashier]
+- query: práce v domově pro seniory, péče o klienty
+  tag: non-it
+  relevant: [zlin-social-care]
+- query: caring for elderly people
+  tag: non-it
+  relevant: [zlin-social-care]

@@ -1,0 +1,265 @@
+name: job-matcher-${DEPLOY_ENV:?set DEPLOY_ENV in .env}
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+# As in ../docker-compose.yml: no privilege gain, no Linux capabilities except what the
+# postgres and rabbitmq entrypoints need to chown their data, read-only app containers.
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:${NO_NEW_PRIVILEGES:-true}"]
+  cap_drop: [ALL]
+  pids_limit: 256
+  <<: *logging
+
+x-data-store: &data-store
+  <<: *hardened
+  cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+  pids_limit: 512
+
+x-app: &app
+  <<: *hardened
+  image: ${IMAGE:?}:${IMAGE_TAG:?}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  env_file: .env
+  volumes: [models:/models]
+  depends_on:
+    db: { condition: service_healthy }
+
+# Secrets a service does not need are blanked over env_file; the URLs carry the database and
+# broker credentials, so no app container needs DB_PASSWORD or RABBITMQ_PASSWORD. Only the
+# outbox relay keeps AMQP_URL; the others get one without credentials, since Settings needs a
+# URL. A secret with a pair (client id, site key) is blanked with it: Settings refuses half a
+# pair.
+x-no-secrets: &no-secrets
+  AMQP_URL: &no-broker amqp://unused@localhost/
+  DB_PASSWORD: ""
+  RABBITMQ_PASSWORD: ""
+  SESSION_SECRET: ""
+  INGEST_TOKEN: ""
+  METRICS_TOKEN: ""
+  TURNSTILE_SECRET: ""
+  TURNSTILE_SITE_KEY: ""
+  MCP_HTTP_TOKEN: ""
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  GITHUB_CLIENT_ID: ""
+  GITHUB_CLIENT_SECRET: ""
+  LLM_API_KEY: ""
+  CHAT_LLM_API_KEY: ""
+
+x-llm-only: &llm-only
+  AMQP_URL: *no-broker
+  DB_PASSWORD: ""
+  RABBITMQ_PASSWORD: ""
+  SESSION_SECRET: ""
+  INGEST_TOKEN: ""
+  METRICS_TOKEN: ""
+  TURNSTILE_SECRET: ""
+  TURNSTILE_SITE_KEY: ""
+  MCP_HTTP_TOKEN: ""
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  GITHUB_CLIENT_ID: ""
+  GITHUB_CLIENT_SECRET: ""
+  CHAT_LLM_API_KEY: ""
+
+services:
+  db:
+    <<: *data-store
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jobmatcher
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: jobmatcher
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobmatcher"]
+      interval: 5s
+      retries: 10
+
+  # RabbitMQ keeps its data under the node name, rabbit@<hostname>. A compose container's
+  # hostname is its id, so without a fixed one every recreate starts an empty node and loses
+  # the queues, retry chains and DLQs of both stacks.
+  rabbitmq:
+    <<: *data-store
+    image: rabbitmq:3.13-management@sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69
+    hostname: rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?}
+    volumes: [rabbitmq:/var/lib/rabbitmq]
+    ports: ["127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"]
+    networks:
+      default: {}
+      jobs:
+        aliases: [rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      retries: 10
+
+  migrate:
+    <<: *app
+    restart: "no"
+    profiles: [migrate]
+    command: ["alembic", "upgrade", "head"]
+    environment: *no-secrets
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Also on the shared network: job-ingestor's repeater posts crawl events to /ingest and
+  # job-matcher-web proxies /api here. uvicorn trusts X-Forwarded-For only from that proxy's
+  # fixed address; the proxy resolves the visitor behind the TLS edge and hands on only that
+  # address, so the per-client limits see the visitor. Never `*`.
+  api:
+    <<: *app
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    environment:
+      AMQP_URL: *no-broker
+      DB_PASSWORD: ""
+      RABBITMQ_PASSWORD: ""
+      MCP_HTTP_TOKEN: ""
+      FORWARDED_ALLOW_IPS: ${WEB_PROXY_IP:?set WEB_PROXY_IP}
+    depends_on:
+      db: { condition: service_healthy }
+    # Open chat streams get uvicorn's --timeout-graceful-shutdown (Dockerfile) to finish
+    # before Docker kills the container.
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    networks:
+      default: {}
+      jobs:
+        aliases: [job-matcher-api]
+
+  # The background services serve metrics on METRICS_PORT for Prometheus, on this network only.
+  worker:
+    <<: *app
+    command: ["python", "-m", "jobmatcher.ingest.worker"]
+    environment:
+      <<: *no-secrets
+      METRICS_PORT: "9100"
+
+  # The only service that talks to the broker; the others start without it.
+  outbox-relay:
+    <<: *app
+    command: ["python", "-m", "jobmatcher.outbox.relay"]
+    environment:
+      <<: *no-secrets
+      AMQP_URL: ${AMQP_URL:?set AMQP_URL in .env}
+      METRICS_PORT: "9100"
+    depends_on:
+      db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  # Deletes CVs after CV_RETENTION_DAYS, client addresses on usage rows and published outbox
+  # rows after their retention periods (README, personal data).
+  retention:
+    <<: *app
+    command: ["python", "-m", "jobmatcher.retention", "--every", "3600"]
+    environment:
+      <<: *no-secrets
+      METRICS_PORT: "9100"
+
+  # With EXTRACTION_MODE=batch: extract pending jobs hourly through the Message Batches API.
+  batch-extract:
+    <<: *app
+    profiles: [batch]
+    command: ["python", "-m", "jobmatcher.ingest.batch_extract", "--every", "3600"]
+    environment:
+      <<: *llm-only
+      METRICS_PORT: "9100"
+
+  # With EXTRACTION_MODE=sync (COMPOSE_PROFILES=sync): hourly re-extraction of the jobs whose
+  # LLM extraction failed and are due for a retry (backoff, EXTRACTION_MAX_ATTEMPTS), up to 200
+  # a round; stops at the extraction budget.
+  reextract:
+    <<: *app
+    profiles: [sync]
+    command: ["python", "-m", "jobmatcher.ingest.reextract", "--every", "3600"]
+    environment:
+      <<: *llm-only
+      METRICS_PORT: "9100"
+
+  # Scrapes the stack and evaluates alerts.yml (prometheus.yml and alerts.yml come from deploy/
+  # with the compose file). UI on 127.0.0.1:PROMETHEUS_PORT through an SSH tunnel; 15 days and
+  # at most 1 GB of samples.
+  prometheus:
+    <<: *hardened
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --storage.tsdb.retention.size=1GB
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus:/prometheus
+    secrets: [metrics_token]
+
+  # With `alerts` in COMPOSE_PROFILES: pings ALERT_PING_URL every minute while no alert fires
+  # (alertmanager.yml), so the heartbeat service notifies on an alert or a dead host.
+  alertmanager:
+    <<: *hardened
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    restart: unless-stopped
+    profiles: [alerts]
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --cluster.listen-address=
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager:/alertmanager
+    secrets: [alert_ping_url]
+
+  # Local LLM on a machine with an NVIDIA GPU: COMPOSE_PROFILES=ollama,sync in .env, then
+  # docker compose exec ollama ollama pull qwen2.5:7b
+  ollama:
+    image: ollama/ollama:0.40.18@sha256:1cabd20e1762a7a8444bf4a7110b346d923cd77ab6c97c984434140638c913ec
+    restart: unless-stopped
+    <<: *logging
+    profiles: [ollama]
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "8192"
+    volumes: [ollama:/root/.ollama]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  dbdata:
+  rabbitmq:
+  models:
+  ollama:
+  prometheus:
+  alertmanager:
+
+secrets:
+  metrics_token:
+    environment: METRICS_TOKEN
+  alert_ping_url:
+    environment: ALERT_PING_URL
+
+networks:
+  jobs:
+    name: jobs-${DEPLOY_ENV}
+    external: true

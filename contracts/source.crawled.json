@@ -1,0 +1,83 @@
+{
+  "description": "Body of a `source.crawled` message: the external ids one crawl of a source listed.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "event_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Id"
+    },
+    "crawled_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "When JobIngestor fetched the data; orders stale redeliveries",
+      "title": "Crawled At"
+    },
+    "kind": {
+      "maxLength": 200,
+      "title": "Kind",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 300,
+      "title": "Source",
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The ingestor search that crawled the listing, e.g. jobscz-lekar-brno, when several share `source`; a complete listing closes only jobs no scope still lists. Missing means `source`.",
+      "title": "Scope"
+    },
+    "external_ids": {
+      "description": "Ids longer than 200 characters are dropped: no posting has one",
+      "items": {
+        "type": "string"
+      },
+      "title": "External Ids",
+      "type": "array"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "kind",
+    "source",
+    "external_ids",
+    "complete"
+  ],
+  "title": "SourceCrawled",
+  "type": "object"
+}

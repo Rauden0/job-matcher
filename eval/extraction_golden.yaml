@@ -1,0 +1,284 @@
+# Facts a human read from each posting in fixtures/postings.yaml.
+# A scalar must match exactly; a list of values means any of them is acceptable (the posting is
+# ambiguous). `tech` is the set of skills the posting asks for or uses, scored with F1: named
+# technologies, tools, machines, licences, certificates and qualifications, plus skills stated
+# as requirements ("zpracování DPH a mezd"). Not "N years in <field>" phrases, duties without a
+# named tool, soft skills, personal traits or spoken languages. Names are canonical where
+# src/jobmatcher/skills.py has one ("driving licence ce" for "ŘP sk. C+E").
+# No posting states a salary, so any extracted salary counts as invented.
+- id: brno-py-backend
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, fastapi, rabbitmq, postgresql, alembic, sqlalchemy, docker, pytest]
+- id: brno-data-eng
+  seniority: [null, medior]
+  years_required_min: 3
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, sql, airflow, dbt, timescaledb]
+- id: remote-eu-py-platform
+  seniority: [null, medior, senior]
+  years_required_min: 3
+  remote_policy: remote_region
+  office_city: null
+  contract_type: [null, employment]
+  tech: [python, asyncio, kubernetes, terraform]
+- id: prague-django
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Prague
+  contract_type: [null, employment]
+  tech: [python, django, django rest framework, celery]
+- id: remote-cz-ai
+  seniority: [null, medior, senior]
+  years_required_min: null
+  remote_policy: remote_country
+  office_city: [null, Brno]
+  contract_type: [null, employment]
+  tech: [python, sql, langgraph]
+- id: brno-senior-py
+  seniority: senior
+  years_required_min: 6
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, kafka, postgresql]
+- id: brno-go
+  seniority: [null, medior]
+  years_required_min: 3
+  remote_policy: onsite
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [go, grpc]
+- id: remote-global-scraping
+  seniority: [null, medior, senior]
+  years_required_min: null
+  remote_policy: remote_global
+  office_city: null
+  contract_type: [null, employment]
+  tech: [python, playwright, redis, postgresql]
+- id: brno-qa
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, pytest, robot framework, selenium]
+- id: prague-java
+  seniority: [null, medior, senior]
+  years_required_min: 4
+  remote_policy: hybrid
+  office_city: Prague
+  contract_type: [null, employment]
+  tech: [java, spring boot, oracle]
+- id: brno-fullstack-ts
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [typescript, react, node.js, postgresql]
+- id: remote-eu-data-platform
+  seniority: [null, medior, senior]
+  years_required_min: 4
+  remote_policy: remote_region
+  office_city: null
+  contract_type: [null, employment]
+  tech: [python, databricks, spark, delta lake, terraform]
+- id: brno-embedded
+  seniority: [null, medior, senior]
+  years_required_min: null
+  remote_policy: onsite
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [c++, python, embedded linux]
+- id: ostrava-py
+  seniority: [null, junior]
+  years_required_min: 1
+  remote_policy: onsite
+  office_city: Ostrava
+  contract_type: [null, employment]
+  tech: [python, flask, mssql]
+- id: brno-integration
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: [hybrid, remote_country]
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, rest, webhooks, oauth, json]
+- id: remote-contract-py
+  seniority: [null, medior, senior]
+  years_required_min: 3
+  remote_policy: remote_region
+  office_city: null
+  contract_type: [contract, freelance]
+  tech: [python, fastapi, rabbitmq, postgresql, docker, asyncio]
+# Distractors: the technologies they mention belong to the people they work with, not the job.
+- id: brno-pm-data
+  seniority: [null, medior, senior]
+  years_required_min: null
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [sql]
+- id: prague-sales-ai
+  seniority: [null, medior, senior]
+  years_required_min: 3
+  remote_policy: onsite
+  office_city: Prague
+  contract_type: [null, employment]
+  tech: []
+- id: brno-support-py
+  seniority: [null, junior, medior]
+  years_required_min: null
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [python, rest]
+- id: remote-recruiter
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: remote_region
+  office_city: null
+  contract_type: [null, employment]
+  tech: []
+# Occupations outside software.
+- id: brno-nurse
+  seniority: [null, junior, medior]
+  years_required_min: 1
+  remote_policy: [null, onsite]
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [nursing registration]
+- id: prague-doctor
+  seniority: [null, junior, medior, senior]
+  years_required_min: null
+  remote_policy: [null, onsite]
+  office_city: Prague
+  contract_type: employment
+  tech: [medical degree, atestace]
+- id: brno-cleaner
+  seniority: [null, junior]
+  years_required_min: [null, 0]
+  remote_policy: [null, onsite]
+  office_city: Brno
+  contract_type: employment
+  tech: [floor scrubber]
+- id: ostrava-warehouse
+  seniority: [null, junior, medior]
+  years_required_min: 1
+  remote_policy: [null, onsite]
+  office_city: Ostrava
+  contract_type: employment
+  tech: [forklift, barcode scanner, wms]
+- id: plzen-truck-driver
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: [null, onsite]
+  office_city: Plzeň
+  contract_type: employment
+  tech: [driving licence ce, code 95, tachograph card, adr]
+- id: prague-delivery-driver
+  seniority: [null, junior, medior]
+  years_required_min: 2
+  remote_policy: [null, onsite]
+  office_city: Prague
+  contract_type: employment
+  tech: [driving licence b, barcode scanner]
+- id: brno-cook
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: [null, onsite]
+  office_city: Brno
+  contract_type: employment
+  tech: [výuční list, food handler certificate, haccp]
+- id: prague-sous-chef
+  seniority: [null, medior, senior]
+  years_required_min: 3
+  remote_policy: onsite
+  office_city: Prague
+  contract_type: [null, employment]
+  tech: [haccp, menu costing]
+- id: brno-electrician
+  seniority: [null, medior]
+  years_required_min: 3
+  remote_policy: [null, onsite]
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [výuční list, vyhláška 50, technical drawings, driving licence b]
+- id: olomouc-accountant
+  seniority: [null, medior, senior]
+  years_required_min: 3
+  remote_policy: hybrid
+  office_city: Olomouc
+  contract_type: [null, employment]
+  tech: [vat, payroll, excel, money s5]
+- id: brno-accounts-payable
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [sap, excel]
+- id: brno-teacher
+  seniority: [null, junior, medior]
+  years_required_min: null
+  remote_policy: [null, onsite]
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [teaching qualification]
+- id: remote-english-tutor
+  seniority: [null, junior, medior]
+  years_required_min: 1
+  remote_policy: remote_global
+  office_city: null
+  contract_type: [freelance, contract]
+  tech: [tefl]
+- id: liberec-cashier
+  seniority: [null, junior]
+  years_required_min: [null, 0]
+  remote_policy: [null, onsite]
+  office_city: Liberec
+  contract_type: employment
+  tech: [cash register]
+- id: brno-warehouse-picker
+  seniority: [null, junior]
+  years_required_min: [null, 0]
+  remote_policy: onsite
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [barcode scanner, forklift]
+- id: zlin-social-care
+  seniority: [null, junior, medior]
+  years_required_min: null
+  remote_policy: [null, onsite]
+  office_city: Zlín
+  contract_type: employment
+  tech: [social care qualification]
+# Distractors: the licences and patients they mention belong to other people's jobs.
+- id: brno-hospital-it
+  seniority: [null, junior, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [windows, active directory]
+- id: plzen-driver-recruiter
+  seniority: [null, junior, medior]
+  years_required_min: 1
+  remote_policy: hybrid
+  office_city: Plzeň
+  contract_type: [null, employment]
+  tech: []
+- id: brno-medical-sales
+  seniority: [null, medior]
+  years_required_min: 2
+  remote_policy: hybrid
+  office_city: Brno
+  contract_type: [null, employment]
+  tech: [driving licence b]

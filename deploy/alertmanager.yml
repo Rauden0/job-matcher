@@ -1,0 +1,24 @@
+# Alertmanager for deploy/alerts.yml (COMPOSE_PROFILES with `alerts`). Its one receiver needs
+# no mail server: the always-firing Watchdog alert pings ALERT_PING_URL (a healthchecks.io or
+# Better Stack heartbeat) every minute, and any firing alert of severity "page" mutes it. The
+# heartbeat service notifies when the pings stop: an alert fires, or the host, Prometheus or
+# Alertmanager is down. Prometheus' /alerts page then says which.
+route:
+  receiver: none
+  routes:
+    - matchers: [alertname="Watchdog"]
+      receiver: heartbeat
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 1m
+
+inhibit_rules:
+  - source_matchers: [severity="page"]
+    target_matchers: [alertname="Watchdog"]
+
+receivers:
+  - name: none
+  - name: heartbeat
+    webhook_configs:
+      - url_file: /run/secrets/alert_ping_url
+        send_resolved: false

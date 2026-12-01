@@ -1,0 +1,9 @@
+# Started by OnFailure= of jobmatcher-backup@.service: a critical journal entry and a wall
+# message to logged-in users. With BACKUP_PING_URL a missed ping also alerts from outside.
+[Unit]
+Description=Report a failed JobMatcher %i backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger --priority daemon.crit --tag jobmatcher-backup "JobMatcher %i backup FAILED: journalctl -u jobmatcher-backup@%i"
+ExecStart=/usr/bin/wall "JobMatcher %i backup FAILED: journalctl -u jobmatcher-backup@%i"

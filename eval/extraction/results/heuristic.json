@@ -1,0 +1,2850 @@
+[
+ {
+  "id": "brno-py-backend",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006968999950913712,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 6,
+  "skills_gold": 8,
+  "skills_precise": 6,
+  "skills_pred": 6,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "docker",
+    "fastapi",
+    "postgresql",
+    "python",
+    "rabbitmq",
+    "sqlalchemy"
+   ]
+  }
+ },
+ {
+  "id": "brno-data-eng",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0003890999942086637,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 5,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "airflow",
+    "dbt",
+    "python",
+    "timescaledb"
+   ]
+  }
+ },
+ {
+  "id": "remote-eu-py-platform",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004896999889751896,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 4,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "remote_region",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "asyncio",
+    "kubernetes",
+    "python",
+    "terraform"
+   ]
+  }
+ },
+ {
+  "id": "prague-django",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00031570000282954425,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 4,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "celery",
+    "django",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "remote-cz-ai",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00042209999810438603,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 3,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "remote_region",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "langgraph",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "brno-senior-py",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00028670000028796494,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 3,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": "senior",
+   "years": 6,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "kafka",
+    "postgresql",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "brno-go",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00021739999647252262,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 2,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "onsite",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "go"
+   ]
+  }
+ },
+ {
+  "id": "remote-global-scraping",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00027550000231713057,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 4,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "remote_global",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "postgresql",
+    "python",
+    "redis"
+   ]
+  }
+ },
+ {
+  "id": "brno-qa",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0002406999992672354,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 4,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "prague-java",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00023099999816622585,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 3,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 4,
+   "remote": "hybrid",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "java"
+   ]
+  }
+ },
+ {
+  "id": "brno-fullstack-ts",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00024339999072253704,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 4,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "postgresql",
+    "react",
+    "typescript"
+   ]
+  }
+ },
+ {
+  "id": "remote-eu-data-platform",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00034270000469405204,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 5,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 4,
+   "remote": "remote_region",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "databricks",
+    "python",
+    "spark",
+    "terraform"
+   ]
+  }
+ },
+ {
+  "id": "brno-embedded",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0002766999969026074,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 3,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "onsite",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "c++",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "ostrava-py",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00021899999410379678,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 3,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "onsite",
+   "city": "Ostrava",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "flask",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "brno-integration",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0003166999958921224,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 5,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "remote-contract-py",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0003598000039346516,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 5,
+  "skills_gold": 6,
+  "skills_precise": 5,
+  "skills_pred": 5,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "remote_region",
+   "city": null,
+   "contract": "contract",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "docker",
+    "fastapi",
+    "postgresql",
+    "python",
+    "rabbitmq"
+   ]
+  }
+ },
+ {
+  "id": "brno-pm-data",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00035180000122636557,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 1,
+  "skills_precise": 0,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "prague-sales-ai",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0002801000082399696,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 0,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "onsite",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "brno-support-py",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00030759999935980886,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 2,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "remote-recruiter",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0003099000023212284,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 0,
+  "skills_precise": 0,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "remote_region",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "kubernetes",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "brno-nurse",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.000833700003568083,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "nursing registration"
+   ]
+  }
+ },
+ {
+  "id": "prague-doctor",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005291000124998391,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 2,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Prague",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "atestace",
+    "medical degree"
+   ]
+  }
+ },
+ {
+  "id": "brno-cleaner",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006080999883124605,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Brno",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "floor scrubber"
+   ]
+  }
+ },
+ {
+  "id": "ostrava-warehouse",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00047300000733230263,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 3,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": null,
+   "city": "Ostrava",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "barcode scanner",
+    "forklift",
+    "wms"
+   ]
+  }
+ },
+ {
+  "id": "plzen-truck-driver",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006441000004997477,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 4,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Plzeň",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "adr",
+    "code 95",
+    "driving licence ce",
+    "tachograph card"
+   ]
+  }
+ },
+ {
+  "id": "prague-delivery-driver",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005486000009113923,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 2,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Prague",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "barcode scanner",
+    "driving licence b"
+   ]
+  }
+ },
+ {
+  "id": "brno-cook",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004947999987052754,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 3,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Brno",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "food handler certificate",
+    "haccp",
+    "výuční list"
+   ]
+  }
+ },
+ {
+  "id": "prague-sous-chef",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00040750000334810466,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 2,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "onsite",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "haccp"
+   ]
+  }
+ },
+ {
+  "id": "brno-electrician",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.000561400011065416,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 4,
+  "skills_gold": 4,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence b",
+    "technical drawings",
+    "vyhláška 50",
+    "výuční list"
+   ]
+  }
+ },
+ {
+  "id": "olomouc-accountant",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004977000062353909,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 3,
+  "skills_gold": 4,
+  "skills_precise": 3,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "hybrid",
+   "city": "Olomouc",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "accounting",
+    "excel",
+    "money s5",
+    "vat"
+   ]
+  }
+ },
+ {
+  "id": "brno-accounts-payable",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004309999931138009,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 2,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "excel",
+    "sap"
+   ]
+  }
+ },
+ {
+  "id": "brno-teacher",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005095999949844554,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "teaching qualification"
+   ]
+  }
+ },
+ {
+  "id": "remote-english-tutor",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0003304999991087243,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "remote_global",
+   "city": null,
+   "contract": "freelance",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "tefl"
+   ]
+  }
+ },
+ {
+  "id": "liberec-cashier",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006073999975342304,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Liberec",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "cash register"
+   ]
+  }
+ },
+ {
+  "id": "brno-warehouse-picker",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004717999981949106,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 2,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "onsite",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "barcode scanner",
+    "forklift"
+   ]
+  }
+ },
+ {
+  "id": "zlin-social-care",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006624000088777393,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Zlín",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "social care qualification"
+   ]
+  }
+ },
+ {
+  "id": "brno-hospital-it",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00041569999302737415,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 2,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "plzen-driver-recruiter",
+  "source": "golden",
+  "lang": "cs",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00039990000368561596,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 0,
+  "skills_precise": 0,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "hybrid",
+   "city": "Plzeň",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence c",
+    "forklift"
+   ]
+  }
+ },
+ {
+  "id": "brno-medical-sales",
+  "source": "golden",
+  "lang": "en",
+  "domain": "-",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00044589999015443027,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "contract": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence b"
+   ]
+  }
+ },
+ {
+  "id": "en-py-backend-brno",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0008934999932534993,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 7,
+  "skills_gold": 7,
+  "skills_precise": 7,
+  "skills_pred": 7,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "django",
+    "docker",
+    "fastapi",
+    "kubernetes",
+    "postgresql",
+    "python",
+    "rabbitmq"
+   ]
+  }
+ },
+ {
+  "id": "en-senior-go-remote-eu",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0009215999889420345,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 7,
+  "skills_gold": 8,
+  "skills_precise": 7,
+  "skills_pred": 7,
+  "predicted": {
+   "seniority": "senior",
+   "years": 6,
+   "remote": "remote_global",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "aws",
+    "go",
+    "kafka",
+    "kubernetes",
+    "postgresql",
+    "rust",
+    "terraform"
+   ]
+  }
+ },
+ {
+  "id": "cs-junior-java-praha",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0008834000036586076,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 4,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": "junior",
+   "years": 1,
+   "remote": null,
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "java"
+   ]
+  }
+ },
+ {
+  "id": "en-data-engineer-remote-cz",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006029000069247559,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": false,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 6,
+  "skills_gold": 7,
+  "skills_precise": 6,
+  "skills_pred": 6,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "remote_region",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "airflow",
+    "databricks",
+    "dbt",
+    "python",
+    "snowflake",
+    "spark"
+   ]
+  }
+ },
+ {
+  "id": "en-frontend-react-onsite-ostrava",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.000552500001504086,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 2,
+  "skills_gold": 5,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "onsite",
+   "city": "Ostrava",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "react",
+    "typescript"
+   ]
+  }
+ },
+ {
+  "id": "en-staff-ml-global",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0009156999876722693,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": false,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 3,
+  "skills_gold": 5,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 8,
+   "remote": "remote_global",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "kubernetes",
+    "python",
+    "pytorch"
+   ]
+  }
+ },
+ {
+  "id": "cs-devops-brno-hybrid",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007902999932412058,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 4,
+  "skills_gold": 10,
+  "skills_precise": 4,
+  "skills_pred": 4,
+  "predicted": {
+   "seniority": null,
+   "years": 4,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "azure",
+    "docker",
+    "kubernetes",
+    "terraform"
+   ]
+  }
+ },
+ {
+  "id": "en-qa-automation-no-salary",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006798000104026869,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 7,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": "hybrid",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "java",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "cs-net-medior-plzen",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006178999901749194,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 5,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": "medior",
+   "years": 3,
+   "remote": null,
+   "city": "Plzeň",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "azure"
+   ]
+  }
+ },
+ {
+  "id": "en-security-engineer-vienna",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007209000032162294,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 6,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 5,
+   "remote": "hybrid",
+   "city": "Vienna",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "aws"
+   ]
+  }
+ },
+ {
+  "id": "en-intern-python",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005078999965917319,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 2,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "onsite",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "cs-it-support-olomouc",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007077000045683235,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 2,
+  "skills_gold": 5,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "onsite",
+   "city": "Olomouc",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence b",
+    "ms office"
+   ]
+  }
+ },
+ {
+  "id": "en-android-contract",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006033999961800873,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 4,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": "senior",
+   "years": 5,
+   "remote": "remote_region",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "cs-analytik-dat-praha",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005960999988019466,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 2,
+  "skills_gold": 5,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "excel",
+    "python"
+   ]
+  }
+ },
+ {
+  "id": "en-embedded-c-brno",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006774999928893521,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 7,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "c++"
+   ]
+  }
+ },
+ {
+  "id": "en-lead-pm-hybrid",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005623000033665448,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": false,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 0,
+  "skills_gold": 4,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": null,
+   "years": 7,
+   "remote": "hybrid",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "cs-php-remote-cz",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005707000091206282,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 3,
+  "skills_gold": 6,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": null,
+   "city": null,
+   "contract": "contract",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "docker",
+    "mysql",
+    "postgresql"
+   ]
+  }
+ },
+ {
+  "id": "en-sre-global-no-years",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00045369999133981764,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 1,
+  "skills_gold": 7,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": "remote_global",
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "kubernetes"
+   ]
+  }
+ },
+ {
+  "id": "cs-ridic-c-brno",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007347000064328313,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 3,
+  "skills_gold": 3,
+  "skills_precise": 3,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "code 95",
+    "driving licence c",
+    "tachograph card"
+   ]
+  }
+ },
+ {
+  "id": "cs-pecovatelka-ostrava",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.000767299992730841,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 0,
+  "skills_gold": 2,
+  "skills_precise": 0,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Ostrava",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "social care qualification"
+   ]
+  }
+ },
+ {
+  "id": "en-registered-nurse-vienna",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005816000048071146,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 0,
+  "skills_gold": 3,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Vienna",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "cs-elektrikar-praha",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007218999962788075,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 2,
+  "skills_gold": 3,
+  "skills_precise": 2,
+  "skills_pred": 3,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": null,
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence b",
+    "vyhláška 50",
+    "výuční list"
+   ]
+  }
+ },
+ {
+  "id": "cs-ucetni-brno-hybrid",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006560999900102615,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 2,
+  "skills_gold": 4,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 5,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "accounting",
+    "payroll"
+   ]
+  }
+ },
+ {
+  "id": "en-warehouse-operative-pilsen",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004317999992053956,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Plzeň",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "forklift"
+   ]
+  }
+ },
+ {
+  "id": "cs-kuchar-brno",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005504000000655651,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 2,
+  "skills_precise": 1,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": "Brno",
+   "contract": "employment",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "food handler certificate",
+    "výuční list"
+   ]
+  }
+ },
+ {
+  "id": "en-office-assistant-prague",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006507000070996583,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 2,
+  "skills_gold": 4,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "onsite",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "excel",
+    "ms office"
+   ]
+  }
+ },
+ {
+  "id": "cs-zdravotni-sestra-brno",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006390000053215772,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": true
+  },
+  "skills_hit": 0,
+  "skills_gold": 2,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "en-truck-driver-ce-international",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006460000004153699,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 3,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": null,
+   "city": "Ostrava",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "adr"
+   ]
+  }
+ },
+ {
+  "id": "cs-prodavac-olomouc",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.00042660000326577574,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Olomouc",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "cash register"
+   ]
+  }
+ },
+ {
+  "id": "en-hr-generalist-remote-cz",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0006252000021049753,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": false,
+   "city": false,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 6,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 3,
+   "remote": "remote_region",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "payroll"
+   ]
+  }
+ },
+ {
+  "id": "cs-instalater-ostrava",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005042999982833862,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 4,
+  "skills_precise": 1,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Ostrava",
+   "contract": "contract",
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "driving licence b",
+    "výuční list"
+   ]
+  }
+ },
+ {
+  "id": "en-customer-support-hybrid-german",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0007064000092213973,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": false,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 0,
+  "skills_gold": 3,
+  "skills_precise": 0,
+  "skills_pred": 0,
+  "predicted": {
+   "seniority": "senior",
+   "years": 1,
+   "remote": "hybrid",
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": []
+  }
+ },
+ {
+  "id": "cs-skladnik-brno-bez-praxe",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0004960000078426674,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 1,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": null,
+   "remote": null,
+   "city": "Brno",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "forklift"
+   ]
+  }
+ },
+ {
+  "id": "en-teacher-english-praha",
+  "source": "labelled",
+  "lang": "en",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.000712799999746494,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": true,
+   "salary_min": true,
+   "salary_max": true,
+   "currency": false
+  },
+  "skills_hit": 1,
+  "skills_gold": 3,
+  "skills_precise": 1,
+  "skills_pred": 1,
+  "predicted": {
+   "seniority": null,
+   "years": 1,
+   "remote": "onsite",
+   "city": "Prague",
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "celta"
+   ]
+  }
+ },
+ {
+  "id": "cs-svarec-brno",
+  "source": "labelled",
+  "lang": "cs",
+  "domain": "non-it",
+  "ok": true,
+  "attempts": 0,
+  "latency_s": 0.0005078999965917319,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fields": {
+   "seniority": true,
+   "years": true,
+   "remote": true,
+   "city": false,
+   "salary_min": false,
+   "salary_max": false,
+   "currency": false
+  },
+  "skills_hit": 3,
+  "skills_gold": 3,
+  "skills_precise": 2,
+  "skills_pred": 2,
+  "predicted": {
+   "seniority": null,
+   "years": 2,
+   "remote": null,
+   "city": null,
+   "contract": null,
+   "salary_min": null,
+   "salary_max": null,
+   "currency": null,
+   "skills": [
+    "technical drawings",
+    "welding"
+   ]
+  }
+ }
+]

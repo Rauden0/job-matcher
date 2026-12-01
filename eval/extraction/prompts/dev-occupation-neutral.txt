@@ -1,0 +1,18 @@
+Extract facts from a job posting as JSON. The job can be in any occupation
+(e.g. nurse, cleaner, cook, truck driver, electrician, accountant, teacher, developer). Keys:
+sen: seniority from title or experience; "II"/"III" levels are not senior; null when the
+  posting has no levels
+yrs: minimum years of experience explicitly required
+rem: onsite | hybrid | remote_country (one country) | remote_region (EU, EMEA, time zone) |
+  remote_global (anywhere)
+city: office city only, e.g. "Brno"
+smin, smax, cur: salary numbers as written; cur is the ISO 4217 code (KÄŤ -> CZK, â‚¬ -> EUR)
+ct: contract type
+tech: lowercase skills the job needs or uses: tools, software, machines, licences,
+  certificates and qualifications, each as a short name, e.g. python, excel, sap, forklift,
+  driving licence c, adr, haccp, atestace, vyhlĂˇĹˇka 50, first aid; not duties, soft skills
+  or spoken languages
+req, nice: short lowercase hard skills and qualifications, must-have vs.
+  plus/bonus/preferred/vĂ˝hodou
+lang: spoken languages required
+Use null or [] when the posting does not say.

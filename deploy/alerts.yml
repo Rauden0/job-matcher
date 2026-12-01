@@ -1,0 +1,65 @@
+# Alert rules for the deploy stack's Prometheus (deploy/prometheus.yml) and the local one
+# (prometheus.yml). Every alert except Watchdog has severity "page", which mutes the heartbeat
+# in deploy/alertmanager.yml. Tested by `promtool test rules deploy/alerts.test.yml` in CI.
+groups:
+  - name: jobmatcher
+    rules:
+      # Always firing. Alertmanager pings ALERT_PING_URL with it while no other alert fires,
+      # so a missing ping means an alert, or a dead host, Prometheus or Alertmanager.
+      - alert: Watchdog
+        expr: vector(1)
+        labels: { severity: heartbeat }
+        annotations:
+          summary: The alerting pipeline works.
+
+      # A stopped or crash-looping api, worker or outbox relay; also the api when Prometheus
+      # has no METRICS_TOKEN (its /metrics answers 404).
+      - alert: TargetDown
+        expr: up == 0
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.job }} has not answered a scrape for 5 minutes."
+
+      - alert: ServiceRestarting
+        expr: changes(process_start_time_seconds[1h]) > 3
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.job }} restarted more than 3 times within an hour."
+
+      # A broker outage shows up here once an event waits; /readyz checks only the database.
+      - alert: OutboxLagging
+        expr: max(jobmatcher_outbox_lag_seconds) > 60 or absent(up{job="outbox-relay"} == 1)
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: Outbox events wait more than 60 s, or the outbox relay is not scraped.
+
+      # Retention runs hourly; the metric is 0 until a process's first successful purge.
+      - alert: RetentionStale
+        expr: >
+          time() - max(jobmatcher_retention_last_success_timestamp_seconds{job="retention"}) > 7200
+          or absent(up{job="retention"} == 1)
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: Retention has not purged for 2 hours, or is not scraped.
+
+      - alert: IngestFailing
+        expr: >
+          sum(rate(jobmatcher_ingest_messages_total{outcome="retry"}[1h]))
+          / sum(rate(jobmatcher_ingest_messages_total[1h]))
+          > 0.005
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: More than 0.5 % of ingested postings failed to index within the last hour.
+
+      - alert: SearchSlow
+        expr: >
+          histogram_quantile(0.95, sum by (le)
+            (rate(jobmatcher_http_request_duration_seconds_bucket{route="/jobs/search"}[5m]))) > 0.3
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: The 95th percentile of /jobs/search takes more than 300 ms.
